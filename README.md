@@ -16,9 +16,6 @@ The CEO needs one view of **patient volume, cost & insurance coverage, and patie
 - **Defines every KPI before calculating it**, and logs each judgement call with its impact. Example: the "over 24 hours" question gives 75 encounters if the cut is strictly over 24h, and 1,152 if it is 24h or more, because 1,077 inpatient encounters last exactly 24h ([decision log](docs/decision_log.md)).
 - **Separates "uninsured" from "zero coverage".** More encounters have zero payer coverage than are recorded as `NO_INSURANCE`.
 - **Compares two readmission definitions** (any encounter within 30 days vs inpatient-to-inpatient) instead of picking one silently.
-- **Reconciles every headline number across SQL, Python, Excel and Power BI** ([validation log](docs/validation_log.md)).
-
-Full scoping: [docs/01_project_scoping.md](docs/01_project_scoping.md)
 
 ## ❓ Business Questions
 | Objective | Questions |
