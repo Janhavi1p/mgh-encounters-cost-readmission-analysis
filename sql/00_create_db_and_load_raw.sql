@@ -1,22 +1,5 @@
 /* =====================================================================
    Hospital Patient Records | 00 - Create database and land raw CSVs
-   ---------------------------------------------------------------------
-   Source : Maven Analytics Data Playground - Hospital Patient Records
-   Engine : SQL Server 2017+ (needs BULK INSERT ... FORMAT = 'CSV')
-
-   Design principle
-     [raw]   = exact copy of the CSVs, every column stored as text.
-               Nothing is converted, trimmed or fixed here, so a bad
-               value can never make the load fail or silently vanish.
-     [clean] = typed, validated tables built in script 02 (later step).
-
-   BEFORE RUNNING
-     1. Put the 5 CSVs in one folder the SQL Server *service* can read,
-        e.g. C:\Data\hospital_patient_records\
-        (Downloads/Desktop usually fail: the service account has no access.)
-     2. Ctrl+H: replace  C:\Data\hospital_patient_records\  with your folder.
-     3. File names assumed: encounters.csv, procedures.csv, patients.csv,
-        payers.csv, organizations.csv
    ===================================================================== */
 
 IF DB_ID('HospitalDB') IS NULL
@@ -125,27 +108,27 @@ GO
    TABLOCK             faster, minimally logged load
    --------------------------------------------------------------------- */
 BULK INSERT raw.encounters
-FROM 'C:\Data\hospital_patient_records\encounters.csv'
+FROM 'C:\Users\hp\Desktop\dataset\Hospital Patient Records\mgh-encounters-cost-readmission-analysis\data\raw\encounters.csv'
 WITH (FORMAT = 'CSV', FIRSTROW = 2, FIELDTERMINATOR = ',', ROWTERMINATOR = '0x0d0a',
       CODEPAGE = '65001', KEEPNULLS, TABLOCK);
 
 BULK INSERT raw.procedures
-FROM 'C:\Data\hospital_patient_records\procedures.csv'
+FROM 'C:\Users\hp\Desktop\dataset\Hospital Patient Records\mgh-encounters-cost-readmission-analysis\data\raw\procedures.csv'
 WITH (FORMAT = 'CSV', FIRSTROW = 2, FIELDTERMINATOR = ',', ROWTERMINATOR = '0x0d0a',
       CODEPAGE = '65001', KEEPNULLS, TABLOCK);
 
 BULK INSERT raw.patients
-FROM 'C:\Data\hospital_patient_records\patients.csv'
+FROM 'C:\Users\hp\Desktop\dataset\Hospital Patient Records\mgh-encounters-cost-readmission-analysis\data\raw\patients.csv'
 WITH (FORMAT = 'CSV', FIRSTROW = 2, FIELDTERMINATOR = ',', ROWTERMINATOR = '0x0d0a',
       CODEPAGE = '65001', KEEPNULLS, TABLOCK);
 
 BULK INSERT raw.payers
-FROM 'C:\Data\hospital_patient_records\payers.csv'
+FROM 'C:\Users\hp\Desktop\dataset\Hospital Patient Records\mgh-encounters-cost-readmission-analysis\data\raw\payers.csv'
 WITH (FORMAT = 'CSV', FIRSTROW = 2, FIELDTERMINATOR = ',', ROWTERMINATOR = '0x0d0a',
       CODEPAGE = '65001', KEEPNULLS, TABLOCK);
 
 BULK INSERT raw.organizations
-FROM 'C:\Data\hospital_patient_records\organizations.csv'
+FROM 'C:\Users\hp\Desktop\dataset\Hospital Patient Records\mgh-encounters-cost-readmission-analysis\data\raw\organizations.csv'
 WITH (FORMAT = 'CSV', FIRSTROW = 2, FIELDTERMINATOR = ',', ROWTERMINATOR = '0x0d0a',
       CODEPAGE = '65001', KEEPNULLS, TABLOCK);
 GO
